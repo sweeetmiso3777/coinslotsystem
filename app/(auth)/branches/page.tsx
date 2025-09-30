@@ -1,12 +1,12 @@
 "use client";
-import { useBranches } from "@/hooks/useBranches";
+import { useBranchesQuery } from "@/hooks/use-branches-query";
 import { BranchCard } from "@/components/branch-card";
 import { AddBranchCard } from "@/components/add-branch-card";
 import { DashboardStats } from "@/components/dashboard-stats";
 import { Loader2, AlertCircle } from "lucide-react";
 
 export default function Branches() {
-  const { branches, loading, error } = useBranches();
+  const { branches, isLoading: loading, error } = useBranchesQuery();
 
   if (loading) {
     return (
